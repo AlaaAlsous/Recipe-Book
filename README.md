@@ -3,7 +3,8 @@
 ![C#](https://img.shields.io/badge/C%23-239120?logo=csharp&logoColor=white)
 ![.NET](https://img.shields.io/badge/.NET-10-512BD4?logo=dotnet&logoColor=white)
 ![EF Core](https://img.shields.io/badge/EF%20Core-Entity%20Framework-blue)
-![SQL Server](https://img.shields.io/badge/SQL%20Server-2022-CC2927)
+![SQLite](https://img.shields.io/badge/SQLite-003B57?logo=sqlite&logoColor=white)
+![SQL Server](https://img.shields.io/badge/SQL%20Server-2022%20%28valfri%29-CC2927)
 ![Docker](https://img.shields.io/badge/Docker-2496ED?style=flat&logo=docker&logoColor=white)
 ![Type](https://img.shields.io/badge/Type-WinForms%20App-darkcyan)
 ![License](https://img.shields.io/badge/License-MIT-green)
@@ -15,7 +16,7 @@
 
 **Recipe Book** är en modern WinForms-applikation byggd med .NET 10 och C# för att hantera recept, ingredienser och kategorier via ett grafiskt användargränssnitt. Du kan även skriva ut recept direkt från applikationen.
 
-Appen använder SQLite som standard och sparar databasen lokalt i användarens `LocalApplicationData`-mapp. Om miljövariabeln `RECIPE_BOOK_SQLSERVER` innehåller en anslutningssträng ansluter appen i stället till SQL Server, till exempel en SQL Server-container som körs via Docker.
+Appen använder SQLite som standard och sparar databasen `Recipe-Book.sqlite` i samma mapp som appens `.exe`-fil. Om miljövariabeln `RECIPE_BOOK_SQLSERVER` innehåller en anslutningssträng ansluter appen i stället till SQL Server, till exempel en SQL Server-container som körs via Docker.
 
 Applikationen är strukturerad i modulära klasser (Recipe, Ingredient, Category, RecipeIngredient, RecipeCategory) som kapslar in respektive domänfunktion. Tjänstelagret (RecipeService) hanterar CRUD-operationer och affärslogik, medan olika formulär (MainForm, CreateRecipeForm, EditRecipeForm, ShowForm) sköter UI och användarflöden. Utskriftsfunktionen finns i receptvyn.
 
@@ -35,7 +36,7 @@ Databasen skapas automatiskt vid start med tabeller, unika index och relationsha
 - **Skriv ut recept:** Du kan skriva ut recept direkt från applikationen via utskriftsfunktionen i receptvyn.
 - Många-till-många-relationer: stöd för flera ingredienser och kategorier per recept via kopplingstabeller.
 - Asynkrona databasanrop: använder `SaveChangesAsync()` för bättre respons i gränssnittet.
-- Automatisk databasuppsättning: databas och tabeller skapas vid första körning med `EnsureCreated()` eller via migrationer.
+- Automatisk databasuppsättning: databas och tabeller skapas vid första körning med `EnsureCreated()`.
 - Dataintegritet: unika index och on-delete-regler (cascade/restrict) säkerställer konsistens och förhindrar oavsiktlig borttagning.
 
 ---
@@ -43,8 +44,9 @@ Databasen skapas automatiskt vid start med tabeller, unika index och relationsha
 ## Projektstruktur
 
 ```plaintext
-RecipeBook/
-├─ RecipeBook.csproj
+Recipe-Book/
+├─ Recipe Book.csproj
+├─ Recipe Book.slnx
 ├─ Program.cs
 ├─ Data/
 │  └─ RecipeDbContext.cs
@@ -83,7 +85,8 @@ RecipeBook/
 ### Köra appen lokalt
 
 ```bash
-git clone https://github.com/AlaaAlsous/recipebook.git
+git clone https://github.com/AlaaAlsous/Recipe-Book.git
+cd Recipe-Book
 ```
 
 ### Installera beroenden
